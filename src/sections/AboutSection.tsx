@@ -9,7 +9,7 @@ export default function AboutSection() {
 		<section
 			id="about"
 			aria-labelledby="about-title"
-			className="mx-auto w-full max-w-[var(--container-content)] px-6 pb-[clamp(56px,6vw,96px)] text-left"
+			className="mx-auto w-full max-w-[var(--container-content)] px-6 pb-[clamp(56px,6vw,96px)]"
 		>
 			<h2
 				id="about-title"

@@ -51,12 +51,12 @@ const HiddenProjectCard: React.FC<IHiddenProjectCard> = ({ project }) => {
 };
 
 const SECTION_TITLE =
-	"font-title text-title m-0 text-left text-lg font-semibold uppercase md:text-[1.75rem]";
+	"font-title text-title m-0 text-lg font-semibold uppercase md:text-[1.75rem]";
 
 export default function HiddenProjects() {
 	return (
 		<BaseCard title="You found it!" mainCard className="m-4 md:m-12">
-			<p className="text-regular font-body intro mt-4 text-left text-base leading-[1.6]">
+			<p className="text-regular font-body intro mt-4 text-base leading-[1.6]">
 				Games and experiments I made for fun.
 			</p>
 
@@ -68,7 +68,7 @@ export default function HiddenProjects() {
 			<section className="mt-6 md:mt-10">
 				<h2 className={SECTION_TITLE}>Experiments</h2>
 
-				<ul className="mt-4 flex list-none flex-col gap-5 p-0 text-left md:mt-6 md:gap-7">
+				<ul className="mt-4 flex list-none flex-col gap-5 p-0 md:mt-6 md:gap-7">
 					{hiddenProjects.map((project) => (
 						<HiddenProjectCard key={project.name} project={project} />
 					))}

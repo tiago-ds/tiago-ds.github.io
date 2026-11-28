@@ -2,8 +2,6 @@
 
 .projects-section {
 	padding: 0 24px clamp(56px, 6vw, 96px);
-	/* App.css centres all text under #root. */
-	text-align: left;
 }
 
 .projects-section h2 {

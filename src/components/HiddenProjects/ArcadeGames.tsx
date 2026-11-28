@@ -36,7 +36,7 @@ const GameCard: React.FC<{ game: ArcadeGame }> = ({ game }) => (
 );
 
 const GameList: React.FC<{ games: ArcadeGame[] }> = ({ games }) => (
-	<ul className="m-0 grid list-none gap-3 p-0 text-left md:grid-cols-2">
+	<ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-2">
 		{games.map((game) => (
 			<GameCard key={game.id} game={game} />
 		))}
@@ -58,7 +58,7 @@ export default function ArcadeGames() {
 	return (
 		<>
 			<a
-				className="bg-title mt-4 flex flex-col gap-4 rounded-[24px] p-5 text-left text-[#f6eefb] no-underline hover:outline-2 hover:outline-offset-2 hover:outline-title md:mt-6 md:flex-row md:items-center md:justify-between md:p-6"
+				className="bg-title mt-4 flex flex-col gap-4 rounded-[24px] p-5 text-[#f6eefb] no-underline hover:outline-2 hover:outline-offset-2 hover:outline-title md:mt-6 md:flex-row md:items-center md:justify-between md:p-6"
 				href={ARCADE_URL}
 				target="_blank"
 				rel="noopener noreferrer"
@@ -91,7 +91,7 @@ export default function ArcadeGames() {
 
 			{older.length > 0 && (
 				<>
-					<h3 className="font-title text-title mt-6 mb-3 text-left text-base font-semibold tracking-[0.04em] uppercase md:text-xl">
+					<h3 className="font-title text-title mt-6 mb-3 text-base font-semibold tracking-[0.04em] uppercase md:text-xl">
 						Older games
 					</h3>
 					<GameList games={older} />

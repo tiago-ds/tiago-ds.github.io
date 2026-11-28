@@ -124,7 +124,7 @@ export default function ContactSection() {
 			className="mx-auto w-full max-w-[var(--container-content)] px-6 pb-[clamp(48px,5vw,80px)]"
 		>
 			<div className="bg-title flex flex-wrap items-center gap-8 rounded-[32px] p-[clamp(28px,4vw,56px)] text-white">
-				<div className="min-w-0 flex-[1_1_380px] text-left">
+				<div className="min-w-0 flex-[1_1_380px]">
 					<h2 className="font-title text-sun m-0 text-[clamp(34px,4vw,52px)] font-bold uppercase">
 						Let&rsquo;s talk
 					</h2>

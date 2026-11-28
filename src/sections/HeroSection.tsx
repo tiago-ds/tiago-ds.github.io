@@ -23,7 +23,7 @@ export default function HeroSection() {
 			id="home"
 			className="mx-auto flex w-full max-w-[var(--container-content)] flex-wrap-reverse items-center gap-[clamp(32px,5vw,64px)] px-6 pt-[clamp(40px,6vw,88px)] pb-[clamp(48px,6vw,96px)]"
 		>
-			<div className="text-title min-w-0 flex-[1_1_460px] text-left">
+			<div className="text-title min-w-0 flex-[1_1_460px]">
 				<span className="bg-sun font-title inline-block rounded-full px-3.5 py-1.5 text-sm font-bold tracking-[0.06em] uppercase">
 					Fullstack Developer
 				</span>

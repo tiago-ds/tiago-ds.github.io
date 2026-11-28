@@ -25,7 +25,7 @@ const BaseCard: React.FC<IBaseCardProps> = ({
 			}`}
 		>
 			{mainCard ? (
-				<MainHeading className="font-title text-left text-[min(2rem,calc(1.325rem+0.9vw))] font-semibold uppercase">
+				<MainHeading className="font-title text-[min(2rem,calc(1.325rem+0.9vw))] font-semibold uppercase">
 					{title}
 				</MainHeading>
 			) : (
