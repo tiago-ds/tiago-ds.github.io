@@ -15,7 +15,7 @@ export type ArcadeGame = {
 	github?: string;
 };
 
-export const ARCADE_URL = "https://tiago-ds.github.io/arcade/";
+export const ARCADE_URL = "https://tiago-campelo.dev/arcade/";
 
 // In dev, the arcade's own dev server, when it is running.
 const LIST_URL = import.meta.env.DEV ? "http://localhost:5180/games.json" : `${ARCADE_URL}games.json`;

@@ -2,9 +2,9 @@
 	{
 		"id": "daily-chord",
 		"name": "Daily Chord",
-		"url": "https://tiago-ds.github.io/arcade/games/daily-chord/",
+		"url": "https://tiago-campelo.dev/arcade/games/daily-chord/",
 		"group": "arcade",
-		"icon": "https://tiago-ds.github.io/arcade/icons/daily-chord.svg",
+		"icon": "https://tiago-campelo.dev/arcade/icons/daily-chord.svg",
 		"description": {
 			"en": "Hear a chord, name it in six tries.",
 			"pt": "Ouça um acorde e descubra qual é em seis tentativas."
@@ -13,9 +13,9 @@
 	{
 		"id": "internal-clock",
 		"name": "Internal Clock",
-		"url": "https://tiago-ds.github.io/arcade/games/internal-clock/",
+		"url": "https://tiago-campelo.dev/arcade/games/internal-clock/",
 		"group": "arcade",
-		"icon": "https://tiago-ds.github.io/arcade/icons/internal-clock.svg",
+		"icon": "https://tiago-campelo.dev/arcade/icons/internal-clock.svg",
 		"description": {
 			"en": "Hold for the exact time. No timer, one try a day.",
 			"pt": "Segure pelo tempo exato. Sem cronômetro, uma tentativa por dia."
@@ -24,9 +24,9 @@
 	{
 		"id": "tune-in",
 		"name": "Tune In",
-		"url": "https://tiago-ds.github.io/arcade/games/tune-in/",
+		"url": "https://tiago-campelo.dev/arcade/games/tune-in/",
 		"group": "arcade",
-		"icon": "https://tiago-ds.github.io/arcade/icons/tune-in.svg",
+		"icon": "https://tiago-campelo.dev/arcade/icons/tune-in.svg",
 		"description": {
 			"en": "Write a theme, give a clue, and find the spot on the dial. Two teams, or one.",
 			"pt": "Escreva um tema, dê uma dica e encontre o ponto certo. Dois times, ou um."
@@ -35,9 +35,9 @@
 	{
 		"id": "hue-know",
 		"name": "Hue Know",
-		"url": "https://tiago-ds.github.io/arcade/games/hue-know/",
+		"url": "https://tiago-campelo.dev/arcade/games/hue-know/",
 		"group": "arcade",
-		"icon": "https://tiago-ds.github.io/arcade/icons/hue-know.svg",
+		"icon": "https://tiago-campelo.dev/arcade/icons/hue-know.svg",
 		"description": {
 			"en": "Clue a paint chip in one word, then two. A colour game for two.",
 			"pt": "Dê dicas de uma cor em uma palavra, depois em duas. Um jogo de cores para dois."
@@ -46,9 +46,9 @@
 	{
 		"id": "blink",
 		"name": "Blink",
-		"url": "https://tiago-ds.github.io/arcade/games/blink/",
+		"url": "https://tiago-campelo.dev/arcade/games/blink/",
 		"group": "arcade",
-		"icon": "https://tiago-ds.github.io/arcade/icons/blink.svg",
+		"icon": "https://tiago-campelo.dev/arcade/icons/blink.svg",
 		"description": {
 			"en": "A reaction duel for two: press when it turns blue, not before.",
 			"pt": "Um duelo de reflexo para dois: aperte quando ficar azul, não antes."
@@ -57,9 +57,9 @@
 	{
 		"id": "frankendoodle",
 		"name": "Frankendoodle",
-		"url": "https://tiago-ds.github.io/arcade/games/frankendoodle/",
+		"url": "https://tiago-campelo.dev/arcade/games/frankendoodle/",
 		"group": "arcade",
-		"icon": "https://tiago-ds.github.io/arcade/icons/frankendoodle.svg",
+		"icon": "https://tiago-campelo.dev/arcade/icons/frankendoodle.svg",
 		"description": {
 			"en": "Draw a creature one part at a time, each of you seeing only where the last part ends. For 2 to 5.",
 			"pt": "Desenhem uma criatura uma parte de cada vez, cada um vendo só onde a anterior termina. De 2 a 5."
@@ -68,9 +68,9 @@
 	{
 		"id": "poke-quiz",
 		"name": "Poke Quiz",
-		"url": "https://tiago-ds.github.io/poke-quiz-ui/",
+		"url": "https://tiago-campelo.dev/poke-quiz-ui/",
 		"group": "older",
-		"icon": "https://tiago-ds.github.io/arcade/icons/poke-quiz.svg",
+		"icon": "https://tiago-campelo.dev/arcade/icons/poke-quiz.svg",
 		"description": {
 			"en": "Five Pokémon silhouettes a day, the same for everyone.",
 			"pt": "Cinco silhuetas de Pokémon por dia, as mesmas para todo mundo."
@@ -80,9 +80,9 @@
 	{
 		"id": "tic-tac-toe",
 		"name": "Tic-tac-toe",
-		"url": "https://tiago-ds.github.io/tic-tac-toe/",
+		"url": "https://tiago-campelo.dev/tic-tac-toe/",
 		"group": "older",
-		"icon": "https://tiago-ds.github.io/arcade/icons/tic-tac-toe.svg",
+		"icon": "https://tiago-campelo.dev/arcade/icons/tic-tac-toe.svg",
 		"description": {
 			"en": "Three pieces each: placing a fourth removes your oldest.",
 			"pt": "Três peças para cada um: a quarta tira a mais antiga."
