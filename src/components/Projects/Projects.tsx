@@ -28,7 +28,7 @@ const ProjectCard: React.FC<IProjectCard> = ({ project }) => {
 							rel="noopener noreferrer"
 						>
 							{project.name}{" "}
-							<span className="text-xs font-bold">{`(${project.year})`}</span>
+							<span className="text-sm font-bold">{`(${project.year})`}</span>
 						</a>
 					</h3>
 					<a
@@ -40,7 +40,7 @@ const ProjectCard: React.FC<IProjectCard> = ({ project }) => {
 						<i className="bi bi-github" />
 					</a>
 				</div>
-				<p className="mt-0 text-left text-xs">{project.description}</p>
+				<p className="font-body mt-0 text-left text-base leading-[1.55]">{project.description}</p>
 			</div>
 		</div>
 	);

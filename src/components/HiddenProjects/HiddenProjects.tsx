@@ -27,7 +27,7 @@ const HiddenProjectCard: React.FC<IHiddenProjectCard> = ({ project }) => {
 					) : (
 						project.name
 					)}{" "}
-					<span className="text-xs font-normal md:text-base">{`(${project.year})`}</span>
+					<span className="text-sm font-normal md:text-base">{`(${project.year})`}</span>
 					{!project.url && (
 						<span className="bg-title ml-2 rounded-full px-2 py-[2px] align-middle text-[0.6rem] font-semibold text-white uppercase">not hosted yet</span>
 					)}
@@ -44,7 +44,7 @@ const HiddenProjectCard: React.FC<IHiddenProjectCard> = ({ project }) => {
 					)}
 				</h3>
 
-				<p className="text-regular font-body m-0 text-xs md:text-base">{project.description}</p>
+				<p className="text-regular font-body m-0 text-base leading-[1.6]">{project.description}</p>
 			</div>
 		</li>
 	);
@@ -56,7 +56,7 @@ const SECTION_TITLE =
 export default function HiddenProjects() {
 	return (
 		<BaseCard title="You found it!" mainCard className="m-4 md:m-12">
-			<p className="text-regular font-body intro mt-4 text-justify text-xs md:text-base">
+			<p className="text-regular font-body intro mt-4 text-left text-base leading-[1.6]">
 				Games and experiments I made for fun.
 			</p>
 

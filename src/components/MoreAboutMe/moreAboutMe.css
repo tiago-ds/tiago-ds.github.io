@@ -30,7 +30,9 @@
 	.css-grid-collage-container {
 		grid-template-columns: repeat(24, 1fr);
 
-		grid-template-rows: repeat(6, 90px);
+		/* Rows grow with their content, so the movie synopses (now 16px)
+		   stretch the grid instead of spilling out of their card. */
+		grid-template-rows: repeat(6, minmax(90px, auto));
 
 		gap: 1.5rem;
 		max-width: var(--container-content);

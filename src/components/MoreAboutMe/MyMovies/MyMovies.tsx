@@ -9,9 +9,9 @@ interface IMovieContentProps {
 
 const MovieContent: React.FC<IMovieContentProps> = ({ movie }) => {
 	return (
-		<div className="movie flex flex-row items-center gap-4 text-xs md:items-start">
+		<div className="movie flex flex-row items-center gap-4 text-base leading-[1.6] md:items-start">
 			<img
-				className="h-auto max-h-[150px] max-w-[40%] rounded-2xl md:h-[85%] md:max-h-none md:max-w-none md:object-contain"
+				className="h-auto max-h-[150px] max-w-[40%] rounded-2xl"
 				src={movie.cover}
 				id={movie.name}
 				alt={movie.alt}
@@ -27,7 +27,7 @@ const MovieContent: React.FC<IMovieContentProps> = ({ movie }) => {
 						{movie.name} ({movie.year})
 					</a>
 				</p>
-				<p className="text-regular text-justify">{movie.description}</p>
+				<p className="font-body text-regular text-left">{movie.description}</p>
 			</div>
 		</div>
 	);

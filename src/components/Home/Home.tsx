@@ -18,7 +18,7 @@ export default function Home() {
 					<span>Fullstack Developer</span>
 				</h1>
 
-				<p className="font-body text-regular text-justify text-xs font-normal md:text-2xl">
+				<p className="font-body text-regular text-left text-base leading-[1.6] font-normal md:text-2xl md:leading-[1.6]">
 					I have a passion for creating and developing web
 					applications. I am currently engaged in a bachelor&apos;s for
 					Computer Science and I like to learn new technologies. Also,

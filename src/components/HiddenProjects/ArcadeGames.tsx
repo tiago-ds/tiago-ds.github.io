@@ -11,7 +11,7 @@ import {
 const GameCard: React.FC<{ game: ArcadeGame }> = ({ game }) => (
 	<li>
 		<a
-			className="bg-card flex h-full items-center gap-4 rounded-[24px] p-[14px] no-underline hover:outline-2 hover:outline-title"
+			className="bg-card-alt hover:bg-sun flex h-full items-center gap-4 rounded-[24px] p-[14px] no-underline hover:outline-2 hover:outline-title"
 			href={game.url}
 			target="_blank"
 			rel="noopener noreferrer"
@@ -27,7 +27,7 @@ const GameCard: React.FC<{ game: ArcadeGame }> = ({ game }) => (
 				<strong className="font-title text-title block text-base font-semibold tracking-[0.04em] uppercase md:text-[19px]">
 					{game.name}
 				</strong>
-				<span className="font-body text-regular block text-xs md:text-base">
+				<span className="font-body text-regular block text-base leading-[1.55]">
 					{game.description.en}
 				</span>
 			</span>
@@ -67,7 +67,7 @@ export default function ArcadeGames() {
 					<strong className="font-title block text-xl font-semibold tracking-[0.04em] uppercase md:text-2xl">
 						The arcade <span aria-hidden="true">→</span>
 					</strong>
-					<span className="font-body block text-xs md:text-base">
+					<span className="font-body block text-base leading-[1.55]">
 						Small games, quick to play and share, in English and Portuguese.
 					</span>
 				</span>
