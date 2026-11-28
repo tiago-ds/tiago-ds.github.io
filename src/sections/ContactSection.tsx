@@ -100,7 +100,7 @@ function CopyButton({ text }: { text: string }) {
 			<button
 				type="button"
 				onClick={copy}
-				className={`border-sun text-sun h-11 cursor-pointer rounded-full border-2 bg-transparent px-4 text-base font-bold ${FOCUS_RING}`}
+				className={`border-sun text-sun h-11 cursor-pointer rounded-full border-2 bg-transparent px-4 pt-1 text-base font-bold ${FOCUS_RING}`}
 			>
 				{state === "copied" ? "Copied!" : "Copy"}
 			</button>
