@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import AboutCard from "../AboutCard";
 import { createSpotifyTrackURL } from "../../../utils/utils";
 
@@ -25,6 +25,9 @@ const NowPlayingAPIURL = import.meta.env.DEV
 	? "/api/track-details/tiagodscs"
 	: "https://now-playing.campelo-dev.workers.dev/track-details/tiagodscs";
 
+/** How often the card checks for a new track while the tab is visible. */
+const REFRESH_MS = 30_000;
+
 const COVER_CLASSES = "size-[160px] sm:size-[196px] xl:size-[240px] flex-none rounded-[18px]";
 
 /** A disc on the placeholder colour, while there is no cover to show. */
@@ -49,15 +52,63 @@ function CoverPlaceholder() {
 	);
 }
 
+/** A small pill above the track: "Now playing" or "Last played". */
+function StatusChip({
+	className,
+	icon,
+	children,
+}: {
+	className: string;
+	icon: ReactNode;
+	children: ReactNode;
+}) {
+	return (
+		<span
+			className={`${className} font-body inline-flex items-center gap-1.5 self-start rounded-full px-2.5 py-1 text-sm leading-none font-bold`}
+		>
+			{icon}
+			{/* Tajawal sits high in its line box: nudge only the label down so it
+			    lines up with the icon and sits centred in the pill. */}
+			<span className="relative top-[2px]">{children}</span>
+		</span>
+	);
+}
+
+const iconProps = {
+	width: 14,
+	height: 14,
+	viewBox: "0 0 24 24",
+	fill: "none",
+	stroke: "currentColor",
+	strokeLinecap: "round",
+	"aria-hidden": true,
+} as const;
+
+const BarsIcon = () => (
+	<svg {...iconProps} strokeWidth="3">
+		<path d="M6 19V11M12 19V5M18 19V9" />
+	</svg>
+);
+
+const ClockIcon = () => (
+	<svg {...iconProps} strokeWidth="2.5">
+		<circle cx="12" cy="12" r="9" />
+		<path d="M12 7v5l3 2" />
+	</svg>
+);
+
 export default function NowPlaying() {
 	const [state, setState] = useState<NowPlayingState>({ status: "loading" });
 
 	useEffect(() => {
 		let cancelled = false;
+		let timer: number | undefined;
 
 		const getNowPlaying = async () => {
 			try {
-				const response = await fetch(NowPlayingAPIURL);
+				// The Worker already caches for 30s; skip the browser's copy so a
+				// refresh never shows a track older than that.
+				const response = await fetch(NowPlayingAPIURL, { cache: "no-cache" });
 
 				if (!response.ok) {
 					throw new Error(`Request failed: ${response.status}`);
@@ -71,16 +122,48 @@ export default function NowPlaying() {
 			} catch (error) {
 				console.error("Unable to fetch the current track: ", error);
 
+				// A failed refresh keeps the track already on screen; only the
+				// first load falls back to the error message.
 				if (!cancelled) {
-					setState({ status: "error" });
+					setState((current) =>
+						current.status === "ready" ? current : { status: "error" }
+					);
 				}
 			}
 		};
 
+		// Refresh while the tab is visible, and straight away when it comes back
+		// (including a phone restoring the page from memory without reloading).
+		const schedule = () => {
+			window.clearInterval(timer);
+			timer = undefined;
+
+			if (document.visibilityState === "visible") {
+				timer = window.setInterval(getNowPlaying, REFRESH_MS);
+			}
+		};
+		const onVisible = () => {
+			if (document.visibilityState === "visible") {
+				getNowPlaying();
+			}
+			schedule();
+		};
+		const onPageShow = (event: PageTransitionEvent) => {
+			if (event.persisted) {
+				onVisible();
+			}
+		};
+
 		getNowPlaying();
+		schedule();
+		document.addEventListener("visibilitychange", onVisible);
+		window.addEventListener("pageshow", onPageShow);
 
 		return () => {
 			cancelled = true;
+			window.clearInterval(timer);
+			document.removeEventListener("visibilitychange", onVisible);
+			window.removeEventListener("pageshow", onPageShow);
 		};
 	}, []);
 
@@ -100,7 +183,15 @@ export default function NowPlaying() {
 				<div className="flex min-w-0 flex-1 basis-[200px] flex-col gap-1.5">
 					{state.status === "loading" && (
 						<p className="font-body text-regular m-0 text-[17px]" role="status">
-							{"Waking up my track service.."}
+							{"Waking up my track service"}
+							{/* Screen readers get a plain ellipsis; the animated dots
+							    (". .. ...") are visual only. */}
+							<span className="sr-only">…</span>
+							<span className="loading-dots" aria-hidden="true">
+								<span>.</span>
+								<span>.</span>
+								<span>.</span>
+							</span>
 						</p>
 					)}
 
@@ -114,22 +205,14 @@ export default function NowPlaying() {
 
 					{state.status === "ready" && (
 						<>
-							{state.track.nowPlaying && (
-								<span className="bg-sun font-body text-title inline-flex items-center gap-1.5 self-start rounded-full px-2.5 pt-[5px] pb-[3px] text-sm leading-none font-bold">
-									<svg
-										width="14"
-										height="14"
-										viewBox="0 0 24 24"
-										fill="none"
-										stroke="currentColor"
-										strokeWidth="3"
-										strokeLinecap="round"
-										aria-hidden="true"
-									>
-										<path d="M6 19V11M12 19V5M18 19V9" />
-									</svg>
+							{state.track.nowPlaying ? (
+								<StatusChip className="bg-sun text-title" icon={<BarsIcon />}>
 									Now playing
-								</span>
+								</StatusChip>
+							) : (
+								<StatusChip className="bg-card-alt text-regular" icon={<ClockIcon />}>
+									Last played
+								</StatusChip>
 							)}
 							<p className="font-title m-0 text-[26px] leading-[1.15] font-semibold break-words uppercase">
 								{state.track.trackName}

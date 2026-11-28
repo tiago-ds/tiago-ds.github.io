@@ -81,3 +81,35 @@ html {
 	--nav-height: 68px;
 	scroll-padding-top: var(--nav-height);
 }
+
+/* Loading dots that count up, ". .. ...", then start over. Each dot shows from
+   its quarter of the cycle until the end. Static "..." with reduced motion. */
+.loading-dots > span {
+	animation: 1.6s steps(1, end) infinite;
+}
+.loading-dots > span:nth-child(1) {
+	animation-name: loading-dot-1;
+}
+.loading-dots > span:nth-child(2) {
+	animation-name: loading-dot-2;
+}
+.loading-dots > span:nth-child(3) {
+	animation-name: loading-dot-3;
+}
+@keyframes loading-dot-1 {
+	0% { opacity: 0; }
+	25%, 100% { opacity: 1; }
+}
+@keyframes loading-dot-2 {
+	0% { opacity: 0; }
+	50%, 100% { opacity: 1; }
+}
+@keyframes loading-dot-3 {
+	0% { opacity: 0; }
+	75%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.loading-dots > span {
+		animation: none;
+	}
+}
