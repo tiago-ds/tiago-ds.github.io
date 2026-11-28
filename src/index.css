@@ -34,6 +34,17 @@ html {
 	color: var(--color-title);
 	line-height: 1.6;
 	font-weight: 400;
+	font-palette: --reem-ink;
+}
+
+/* Reem Kufi Fun is a colour font: palette colour 0 (a red) draws its accents
+   and the dots on i and j, which turned the É in POKÉMON red. Draw them in the
+   text colour instead. Only accents and i/j dots use it, so text on the dark
+   blocks (white or yellow, no accents today) is unaffected; if accented text
+   ever goes there, give it its own palette. */
+@font-palette-values --reem-ink {
+	font-family: "Reem Kufi Fun";
+	override-colors: 0 #3d1860;
 }
 
 /* Tailwind's preflight strips the heading/paragraph margins and weights that
