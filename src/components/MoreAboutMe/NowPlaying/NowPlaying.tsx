@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
-import BaseCard from "../../shared/BaseCard";
+import AboutCard from "../AboutCard";
 import { createSpotifyTrackURL } from "../../../utils/utils";
 
+// The service reads the latest Last.fm scrobble and returns only these fields.
+// Nothing says whether the track is playing right now or was played hours
+// ago, so the card shows no "Now playing" chip.
 type NowPlayingData = {
 	albumCoverURL: string;
 	albumName: string;
@@ -19,6 +22,30 @@ type NowPlayingState =
 const NowPlayingAPIURL = import.meta.env.DEV
 	? "/api/track-details/tiagodscs"
 	: "https://spotify-current-scrobbling.onrender.com/track-details/tiagodscs";
+
+const COVER_CLASSES = "size-[132px] flex-none rounded-[18px]";
+
+/** A disc on the placeholder colour, while there is no cover to show. */
+function CoverPlaceholder() {
+	return (
+		<div
+			className={`${COVER_CLASSES} bg-card-alt flex items-center justify-center`}
+		>
+			<svg
+				width="56"
+				height="56"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="var(--color-regular)"
+				strokeWidth="1.8"
+				aria-hidden="true"
+			>
+				<circle cx="12" cy="12" r="10" />
+				<circle cx="12" cy="12" r="2.5" />
+			</svg>
+		</div>
+	);
+}
 
 export default function NowPlaying() {
 	const [state, setState] = useState<NowPlayingState>({ status: "loading" });
@@ -56,43 +83,55 @@ export default function NowPlaying() {
 	}, []);
 
 	return (
-		<BaseCard
-			className="flex flex-col"
-			title={"I'm currently listening to.."}
-		>
-			{state.status === "loading" && (
-				<div className="self-center" role="status">
-					{"Waking up my track service.."}
-				</div>
-			)}
-
-			{state.status === "error" && (
-				<div className="self-center" role="status">
-					{"Unable to connect to my track service! :("}
-				</div>
-			)}
-
-			{state.status === "ready" && (
-				<div className="flex-col">
+		<AboutCard title="I’m listening to…">
+			<div className="flex flex-wrap items-center gap-5">
+				{state.status === "ready" ? (
 					<img
 						alt={`${state.track.albumName} cover art, by ${state.track.artistName}`}
-						className="mt-4 w-full rounded-full"
+						className={`${COVER_CLASSES} object-cover`}
 						src={state.track.albumCoverURL}
 					/>
-					<a
-						href={createSpotifyTrackURL(state.track.id)}
-						target="_blank"
-						rel="noopener noreferrer"
-						className="text-title no-underline"
-					>
-						<div className="mt-12 flex flex-col items-center justify-center">
-							<h3 className="text-[min(2rem,calc(1.325rem+0.9vw))]">{state.track.trackName}</h3>
-							<h4 className="text-[min(1.75rem,calc(1.3rem+0.6vw))]">{state.track.artistName}</h4>
-							<i className="bi bi-play-circle mt-2 block text-[2.5rem] leading-none" />
-						</div>
-					</a>
+				) : (
+					<CoverPlaceholder />
+				)}
+
+				<div className="flex min-w-0 flex-1 basis-[200px] flex-col gap-1">
+					{state.status === "loading" && (
+						<p className="font-body text-regular m-0 text-[17px]" role="status">
+							{"Waking up my track service.."}
+						</p>
+					)}
+
+					{state.status === "error" && (
+						<p className="font-body text-regular m-0 text-[17px]" role="status">
+							{"Unable to connect to my track service! "}
+							{/* Kept together, so the face never wraps in half. */}
+							<span className="whitespace-nowrap">{":("}</span>
+						</p>
+					)}
+
+					{state.status === "ready" && (
+						<>
+							<p className="font-title m-0 text-[22px] leading-[1.2] font-semibold break-words uppercase">
+								{state.track.trackName}
+							</p>
+							<p className="font-body text-regular m-0 text-[17px] break-words">
+								{state.track.artistName}
+							</p>
+							{/* The pseudo-element grows the tap area to 44px without
+							    pushing the text apart. */}
+							<a
+								href={createSpotifyTrackURL(state.track.id)}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="font-body text-title hover:text-regular relative self-start text-base font-bold underline before:absolute before:inset-x-0 before:-inset-y-2.5 before:content-['']"
+							>
+								Open on Spotify <span aria-hidden="true">↗</span>
+							</a>
+						</>
+					)}
 				</div>
-			)}
-		</BaseCard>
+			</div>
+		</AboutCard>
 	);
 }
