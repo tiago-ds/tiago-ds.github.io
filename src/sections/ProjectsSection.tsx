@@ -1,4 +1,3 @@
-import BaseCard from "../components/shared/BaseCard";
 import { projects, type Project } from "../data/projects";
 
 import "./projects.css";
@@ -8,39 +7,63 @@ interface IProjectCard {
 }
 
 const ProjectCard: React.FC<IProjectCard> = ({ project }) => {
+	const iconSize = project.iconSize ?? 104;
+
 	return (
-		<div className="project-card flex flex-col md:flex-row">
-			<a
-				className="shrink-0"
-				href={project.url}
-				target="_blank"
-				rel="noopener noreferrer"
-			>
-				<img src={project.icon} alt={`${project.name} icon`} />
-			</a>
-			<div className="text-content flex min-w-0 flex-col text-left md:ml-5">
-				{/* Sibling, not nested: an <a> inside an <a> is invalid HTML. */}
-				<div className="header flex flex-row items-baseline gap-2">
-					<h3 className="font-title mt-2 text-base font-bold uppercase md:mt-0">
-						<a href={project.url} target="_blank" rel="noopener noreferrer">
-							{project.name}{" "}
-							<span className="text-sm font-bold">{`(${project.year})`}</span>
+		<article className="project-card bg-card">
+			<div className="project-card-media bg-card-alt">
+				{/* Decorative: the title right below already names the project. */}
+				<img
+					src={project.icon}
+					alt=""
+					style={{ height: iconSize }}
+					className={project.iconRound ? "rounded-full" : undefined}
+				/>
+			</div>
+
+			<div className="project-card-body">
+				<div className="project-card-header">
+					<h3 className="font-title text-title">{project.name}</h3>
+					<span className="project-year">{project.year}</span>
+				</div>
+
+				<p className="project-card-description text-regular">
+					{project.description}
+				</p>
+
+				<div className="project-card-actions">
+					{project.isThisSite && (
+						<span className="project-button project-button-here bg-sun">
+							You are here
+						</span>
+					)}
+					{project.live && (
+						<a
+							className="project-button project-button-live"
+							href={project.live}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Live <span aria-hidden="true">↗</span>
+							<span className="sr-only">
+								{`: ${project.name} (opens in a new tab)`}
+							</span>
 						</a>
-					</h3>
+					)}
 					<a
+						className="project-button project-button-code"
 						href={project.github}
 						target="_blank"
 						rel="noopener noreferrer"
-						aria-label={`${project.name} on GitHub`}
 					>
-						<i className="bi bi-github" />
+						Code
+						<span className="sr-only">
+							{`: ${project.name} on GitHub (opens in a new tab)`}
+						</span>
 					</a>
 				</div>
-				<p className="font-body mt-0 text-left text-base leading-[1.55]">
-					{project.description}
-				</p>
 			</div>
-		</div>
+		</article>
 	);
 };
 
@@ -48,15 +71,17 @@ export default function ProjectsSection() {
 	return (
 		<section
 			id="projects"
-			className="mx-auto w-full max-w-[var(--container-content)] px-6 pb-12 md:pb-24"
+			aria-labelledby="projects-title"
+			className="projects-section mx-auto w-full max-w-[var(--container-content)]"
 		>
-			<BaseCard title="Projects" mainCard headingLevel={2}>
-				<div className="projects-container mt-4 md:mt-12">
-					{projects.map((project) => (
-						<ProjectCard key={project.name} project={project} />
-					))}
-				</div>
-			</BaseCard>
+			<h2 id="projects-title" className="font-title text-title">
+				Projects
+			</h2>
+			<div className="projects-grid">
+				{projects.map((project) => (
+					<ProjectCard key={project.name} project={project} />
+				))}
+			</div>
 		</section>
 	);
 }
