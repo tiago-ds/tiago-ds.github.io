@@ -9,9 +9,7 @@ function App() {
 		<HashRouter>
 			<KonamiUnlock />
 
-			<header>
-				<NavComponent />
-			</header>
+			<NavComponent />
 			<main className="flex justify-center">
 				<AppRoutes />
 			</main>

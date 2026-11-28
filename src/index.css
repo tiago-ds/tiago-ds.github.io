@@ -62,3 +62,11 @@ html {
 		outline-offset: 2px;
 	}
 }
+
+/* The menu is sticky, so anything scrolled into view (a section from the menu,
+   or an element reached with Tab) lands below it, not under it. The menu keeps
+   --nav-height up to date; this default is its one-row height. */
+html {
+	--nav-height: 68px;
+	scroll-padding-top: var(--nav-height);
+}
