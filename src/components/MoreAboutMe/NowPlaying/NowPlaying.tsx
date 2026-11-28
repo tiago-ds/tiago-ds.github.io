@@ -23,7 +23,7 @@ const NowPlayingAPIURL = import.meta.env.DEV
 	? "/api/track-details/tiagodscs"
 	: "https://spotify-current-scrobbling.onrender.com/track-details/tiagodscs";
 
-const COVER_CLASSES = "size-[132px] flex-none rounded-[18px]";
+const COVER_CLASSES = "size-[160px] sm:size-[196px] xl:size-[240px] flex-none rounded-[18px]";
 
 /** A disc on the placeholder colour, while there is no cover to show. */
 function CoverPlaceholder() {
@@ -32,8 +32,8 @@ function CoverPlaceholder() {
 			className={`${COVER_CLASSES} bg-card-alt flex items-center justify-center`}
 		>
 			<svg
-				width="56"
-				height="56"
+				width="72"
+				height="72"
 				viewBox="0 0 24 24"
 				fill="none"
 				stroke="var(--color-regular)"
@@ -84,7 +84,7 @@ export default function NowPlaying() {
 
 	return (
 		<AboutCard title="I’m listening to…">
-			<div className="flex flex-wrap items-center gap-5">
+			<div className="flex flex-1 flex-wrap items-center gap-6">
 				{state.status === "ready" ? (
 					<img
 						alt={`${state.track.albumName} cover art, by ${state.track.artistName}`}
@@ -95,7 +95,7 @@ export default function NowPlaying() {
 					<CoverPlaceholder />
 				)}
 
-				<div className="flex min-w-0 flex-1 basis-[200px] flex-col gap-1">
+				<div className="flex min-w-0 flex-1 basis-[200px] flex-col gap-1.5">
 					{state.status === "loading" && (
 						<p className="font-body text-regular m-0 text-[17px]" role="status">
 							{"Waking up my track service.."}
@@ -112,7 +112,7 @@ export default function NowPlaying() {
 
 					{state.status === "ready" && (
 						<>
-							<p className="font-title m-0 text-[22px] leading-[1.2] font-semibold break-words uppercase">
+							<p className="font-title m-0 text-[26px] leading-[1.15] font-semibold break-words uppercase">
 								{state.track.trackName}
 							</p>
 							<p className="font-body text-regular m-0 text-[17px] break-words">
