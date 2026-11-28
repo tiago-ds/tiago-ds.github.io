@@ -2,15 +2,16 @@ import { useEffect, useState } from "react";
 import AboutCard from "../AboutCard";
 import { createSpotifyTrackURL } from "../../../utils/utils";
 
-// The service reads the latest Last.fm scrobble and returns only these fields.
-// Nothing says whether the track is playing right now or was played hours
-// ago, so the card shows no "Now playing" chip.
+// The track service (a Cloudflare Worker, see tiago-ds/spotify-current-scrobbling)
+// matches the latest Last.fm scrobble to a Spotify track. `nowPlaying` says
+// whether that track is playing right now, rather than played a while ago.
 type NowPlayingData = {
 	albumCoverURL: string;
 	albumName: string;
 	artistName: string;
 	id: string;
 	trackName: string;
+	nowPlaying?: boolean;
 };
 
 type NowPlayingState =
@@ -18,10 +19,11 @@ type NowPlayingState =
 	| { status: "ready"; track: NowPlayingData }
 	| { status: "error" };
 
-// Dev goes through the Vite proxy: the service only allows the prod origin.
+// Dev goes through the Vite proxy, so any local port works; the Worker itself
+// only allows the production origin and a couple of default local ports.
 const NowPlayingAPIURL = import.meta.env.DEV
 	? "/api/track-details/tiagodscs"
-	: "https://spotify-current-scrobbling.onrender.com/track-details/tiagodscs";
+	: "https://now-playing.campelo-dev.workers.dev/track-details/tiagodscs";
 
 const COVER_CLASSES = "size-[160px] sm:size-[196px] xl:size-[240px] flex-none rounded-[18px]";
 
@@ -112,6 +114,23 @@ export default function NowPlaying() {
 
 					{state.status === "ready" && (
 						<>
+							{state.track.nowPlaying && (
+								<span className="bg-sun font-body text-title inline-flex items-center gap-1.5 self-start rounded-full px-2.5 pt-[5px] pb-[3px] text-sm leading-none font-bold">
+									<svg
+										width="14"
+										height="14"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										strokeWidth="3"
+										strokeLinecap="round"
+										aria-hidden="true"
+									>
+										<path d="M6 19V11M12 19V5M18 19V9" />
+									</svg>
+									Now playing
+								</span>
+							)}
 							<p className="font-title m-0 text-[26px] leading-[1.15] font-semibold break-words uppercase">
 								{state.track.trackName}
 							</p>

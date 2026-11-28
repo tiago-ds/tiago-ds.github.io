@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-const TRACK_SERVICE = "https://spotify-current-scrobbling.onrender.com";
+const TRACK_SERVICE = "https://now-playing.campelo-dev.workers.dev";
 
 // https://vite.dev/config/
 export default defineConfig({
