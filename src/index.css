@@ -6,16 +6,32 @@
 	--font-title: "Reem Kufi Fun", sans-serif;
 	--font-body: "Tajawal", sans-serif;
 
-	--color-title: #3d1860;
-	--color-regular: #643579;
-	--color-card: #9ef4e642;
-	--color-background: #bb99cd;
+	--color-background: #bb99cd; /* page background */
+	--color-nav: #ab85bf; /* menu bar */
+	--color-card: #f3edf8; /* cards */
+	--color-card-alt: #e7dcf0; /* card image areas, placeholders */
+	--color-title: #3d1860; /* titles and main text */
+	--color-regular: #5a2d78; /* secondary text */
+	--color-sun: #fce7a6; /* pastel yellow: active page, chips, secondary button */
 
-	--container-content: 1280px;
+	--container-content: 1200px;
 }
 
+/* A soft gradient over the whole page: a yellow glow behind the photo at the
+   top right, over a purple that darkens slightly as the page scrolls. It sits
+   on html, which always covers at least the viewport, and scrolls with it. */
 html {
+	min-height: 100%;
 	background-color: var(--color-background);
+	background-image:
+		radial-gradient(circle at 82% 10%, rgb(252 231 166 / 0.3) 0%, rgb(252 231 166 / 0) 30%),
+		linear-gradient(180deg, #c6a8d8 0%, #bb99cd 38%, #af8ec4 100%);
+	background-attachment: scroll;
+	/* Drawn once: if anything overflows the html box by a few pixels, the
+	   plain background shows there instead of the gradient starting over. */
+	background-repeat: no-repeat;
+	font-family: var(--font-body);
+	color: var(--color-title);
 	line-height: 1.6;
 	font-weight: 400;
 }
@@ -38,4 +54,19 @@ html {
 	p {
 		margin-bottom: 1rem;
 	}
+
+	/* A visible focus ring for keyboard users. Never the yellow: it vanishes
+	   on the cards (1.07:1). */
+	:focus-visible {
+		outline: 3px solid var(--color-title);
+		outline-offset: 2px;
+	}
+}
+
+/* The menu is sticky, so anything scrolled into view (a section from the menu,
+   or an element reached with Tab) lands below it, not under it. The menu keeps
+   --nav-height up to date; this default is its one-row height. */
+html {
+	--nav-height: 68px;
+	scroll-padding-top: var(--nav-height);
 }

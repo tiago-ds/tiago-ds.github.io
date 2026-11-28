@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
-import BaseCard from "../../shared/BaseCard";
+import AboutCard from "../AboutCard";
 import { createSpotifyTrackURL } from "../../../utils/utils";
 
+// The track service (a Cloudflare Worker, see tiago-ds/spotify-current-scrobbling)
+// matches the latest Last.fm scrobble to a Spotify track. `nowPlaying` says
+// whether that track is playing right now, rather than played a while ago.
 type NowPlayingData = {
 	albumCoverURL: string;
 	albumName: string;
 	artistName: string;
 	id: string;
 	trackName: string;
+	nowPlaying?: boolean;
 };
 
 type NowPlayingState =
@@ -15,10 +19,35 @@ type NowPlayingState =
 	| { status: "ready"; track: NowPlayingData }
 	| { status: "error" };
 
-// Dev goes through the Vite proxy: the service only allows the prod origin.
+// Dev goes through the Vite proxy, so any local port works; the Worker itself
+// only allows the production origin and a couple of default local ports.
 const NowPlayingAPIURL = import.meta.env.DEV
 	? "/api/track-details/tiagodscs"
-	: "https://spotify-current-scrobbling.onrender.com/track-details/tiagodscs";
+	: "https://now-playing.campelo-dev.workers.dev/track-details/tiagodscs";
+
+const COVER_CLASSES = "size-[160px] sm:size-[196px] xl:size-[240px] flex-none rounded-[18px]";
+
+/** A disc on the placeholder colour, while there is no cover to show. */
+function CoverPlaceholder() {
+	return (
+		<div
+			className={`${COVER_CLASSES} bg-card-alt flex items-center justify-center`}
+		>
+			<svg
+				width="72"
+				height="72"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="var(--color-regular)"
+				strokeWidth="1.8"
+				aria-hidden="true"
+			>
+				<circle cx="12" cy="12" r="10" />
+				<circle cx="12" cy="12" r="2.5" />
+			</svg>
+		</div>
+	);
+}
 
 export default function NowPlaying() {
 	const [state, setState] = useState<NowPlayingState>({ status: "loading" });
@@ -56,43 +85,72 @@ export default function NowPlaying() {
 	}, []);
 
 	return (
-		<BaseCard
-			className="flex flex-col"
-			title={"I'm currently listening to.."}
-		>
-			{state.status === "loading" && (
-				<div className="self-center" role="status">
-					{"Waking up my track service.."}
-				</div>
-			)}
-
-			{state.status === "error" && (
-				<div className="self-center" role="status">
-					{"Unable to connect to my track service! :("}
-				</div>
-			)}
-
-			{state.status === "ready" && (
-				<div className="flex-col">
+		<AboutCard title="I’m listening to…">
+			<div className="flex flex-1 flex-wrap items-center gap-6">
+				{state.status === "ready" ? (
 					<img
 						alt={`${state.track.albumName} cover art, by ${state.track.artistName}`}
-						className="mt-4 w-full rounded-full"
+						className={`${COVER_CLASSES} object-cover`}
 						src={state.track.albumCoverURL}
 					/>
-					<a
-						href={createSpotifyTrackURL(state.track.id)}
-						target="_blank"
-						rel="noopener noreferrer"
-						className="text-title no-underline"
-					>
-						<div className="mt-12 flex flex-col items-center justify-center">
-							<h3 className="text-[min(2rem,calc(1.325rem+0.9vw))]">{state.track.trackName}</h3>
-							<h4 className="text-[min(1.75rem,calc(1.3rem+0.6vw))]">{state.track.artistName}</h4>
-							<i className="bi bi-play-circle mt-2 block text-[2.5rem] leading-none" />
-						</div>
-					</a>
+				) : (
+					<CoverPlaceholder />
+				)}
+
+				<div className="flex min-w-0 flex-1 basis-[200px] flex-col gap-1.5">
+					{state.status === "loading" && (
+						<p className="font-body text-regular m-0 text-[17px]" role="status">
+							{"Waking up my track service.."}
+						</p>
+					)}
+
+					{state.status === "error" && (
+						<p className="font-body text-regular m-0 text-[17px]" role="status">
+							{"Unable to connect to my track service! "}
+							{/* Kept together, so the face never wraps in half. */}
+							<span className="whitespace-nowrap">{":("}</span>
+						</p>
+					)}
+
+					{state.status === "ready" && (
+						<>
+							{state.track.nowPlaying && (
+								<span className="bg-sun font-body text-title inline-flex items-center gap-1.5 self-start rounded-full px-2.5 pt-[5px] pb-[3px] text-sm leading-none font-bold">
+									<svg
+										width="14"
+										height="14"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										strokeWidth="3"
+										strokeLinecap="round"
+										aria-hidden="true"
+									>
+										<path d="M6 19V11M12 19V5M18 19V9" />
+									</svg>
+									Now playing
+								</span>
+							)}
+							<p className="font-title m-0 text-[26px] leading-[1.15] font-semibold break-words uppercase">
+								{state.track.trackName}
+							</p>
+							<p className="font-body text-regular m-0 text-[17px] break-words">
+								{state.track.artistName}
+							</p>
+							{/* The pseudo-element grows the tap area to 44px without
+							    pushing the text apart. */}
+							<a
+								href={createSpotifyTrackURL(state.track.id)}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="font-body text-title hover:text-regular relative self-start text-base font-bold underline before:absolute before:inset-x-0 before:-inset-y-2.5 before:content-['']"
+							>
+								Open on Spotify <span aria-hidden="true">↗</span>
+							</a>
+						</>
+					)}
 				</div>
-			)}
-		</BaseCard>
+			</div>
+		</AboutCard>
 	);
 }

@@ -1,0 +1,132 @@
+/* Values from the redesign mockup (handover §5.4). */
+
+.projects-section {
+	padding: 0 24px clamp(56px, 6vw, 96px);
+}
+
+.projects-section h2 {
+	margin: 0 0 28px;
+	font-size: clamp(30px, 3vw, 42px);
+	font-weight: 700;
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+/* 3 columns at desktop, 1 on phones. The min() keeps a single column from
+   overflowing on screens narrower than 320px of content (360px phones). */
+.projects-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+	gap: 24px;
+}
+
+.project-card {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border-radius: 28px;
+}
+
+.project-card-media {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 170px;
+}
+
+.project-card-media img {
+	width: auto;
+	max-width: 100%;
+}
+
+.project-card-body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 10px;
+	padding: 22px 24px 24px;
+}
+
+.project-card-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+/* Reem Kufi Fun paints red dots on lowercase letters, so always uppercase. */
+.project-card-header h3 {
+	margin: 0;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+/* Tajawal sits its glyphs high in the line box; the extra 3px on top centres
+   the digits (measured in Chromium: within 0.5px, and 4px renders the same). */
+.project-year {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	height: 26px;
+	padding: 3px 10px 0;
+	border: 1.5px solid var(--color-title);
+	border-radius: 999px;
+	font-family: var(--font-body);
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1;
+	color: var(--color-title);
+}
+
+.project-card-description {
+	flex: 1 1 auto;
+	margin: 0;
+	font-family: var(--font-body);
+	font-size: 16px;
+	line-height: 1.55;
+}
+
+.project-card-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 6px;
+}
+
+.project-button {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	box-sizing: border-box;
+	height: 44px;
+	/* Tajawal sits high: 7px on top centres the mixed-case labels optically. */
+	padding: 7px 18px 0;
+	border-radius: 999px;
+	font-family: var(--font-body);
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1;
+	color: var(--color-title);
+	text-decoration: none;
+}
+
+.project-button-live {
+	background: var(--color-title);
+	color: #fff;
+}
+
+.project-button-live:hover {
+	background: var(--color-regular);
+	color: #fff;
+}
+
+.project-button-code {
+	border: 2px solid var(--color-title);
+}
+
+.project-button-code:hover {
+	background: var(--color-card-alt);
+	color: var(--color-title);
+}

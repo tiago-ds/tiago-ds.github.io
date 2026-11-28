@@ -10,7 +10,24 @@ export type InstrumentDisplayData = {
   name: string;
 };
 
+// In the order of the mockup's 3x2 grid.
 export const instrumentsData: InstrumentDisplayData[] = [
+  {
+    image: keyboardIcon,
+    name: "Keyboard",
+  },
+  {
+    image: electrigGuitarIcon,
+    name: "Electric guitar",
+  },
+  {
+    image: guitarIcon,
+    name: "Guitar",
+  },
+  {
+    image: ukuleleIcon,
+    name: "Ukulele",
+  },
   {
     image: fluteIcon,
     name: "Flute",
@@ -18,21 +35,5 @@ export const instrumentsData: InstrumentDisplayData[] = [
   {
     image: melodicaIcon,
     name: "Melodica",
-  },
-  {
-    image: ukuleleIcon,
-    name: "Ukulele",
-  },
-  {
-    image: guitarIcon,
-    name: "Guitar",
-  },
-  {
-    image: keyboardIcon,
-    name: "Keyboard",
-  },
-  {
-    image: electrigGuitarIcon,
-    name: "Electric Guitar",
   },
 ];

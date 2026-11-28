@@ -19,7 +19,7 @@ export const hiddenProjects: Array<HiddenProject> = [
 		github: "https://github.com/tiago-ds/Projetos-PG",
 		icon: "bi-triangle",
 		name: "Projetos PG",
-		url: "https://tiago-ds.github.io/Projetos-PG/",
+		url: "https://tiago-campelo.dev/Projetos-PG/",
 		year: "2024",
 	},
 	{
@@ -28,7 +28,7 @@ export const hiddenProjects: Array<HiddenProject> = [
 		github: "https://github.com/tiago-ds/P5Js-Experiments",
 		icon: "bi-stars",
 		name: "p5.js Experiments",
-		url: "https://tiago-ds.github.io/P5Js-Experiments/",
+		url: "https://tiago-campelo.dev/P5Js-Experiments/",
 		year: "2022",
 	},
 	{
@@ -37,7 +37,7 @@ export const hiddenProjects: Array<HiddenProject> = [
 		github: "https://github.com/tiago-ds/kpopifier",
 		icon: "bi-palette",
 		name: "Kpopifier",
-		url: "https://tiago-ds.github.io/kpopifier-github-io/",
+		url: "https://tiago-campelo.dev/kpopifier-github-io/",
 		year: "2022",
 	},
 ];

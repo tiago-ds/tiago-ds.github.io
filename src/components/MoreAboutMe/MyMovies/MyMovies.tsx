@@ -1,7 +1,5 @@
-import BaseCard from "../../shared/BaseCard";
+import AboutCard from "../AboutCard";
 import { type Movie, movies } from "../../../data/movies";
-
-import "./myMovies.css";
 
 interface IMovieContentProps {
 	movie: Movie;
@@ -9,41 +7,45 @@ interface IMovieContentProps {
 
 const MovieContent: React.FC<IMovieContentProps> = ({ movie }) => {
 	return (
-		<div className="movie flex flex-row items-center gap-4 text-xs md:items-start">
-			<img
-				className="h-auto max-h-[150px] max-w-[40%] rounded-2xl md:h-[85%] md:max-h-none md:max-w-none md:object-contain"
-				src={movie.cover}
-				id={movie.name}
-				alt={movie.alt}
-			/>
-			<div className="flex min-w-0 flex-col">
-				<p className="text-left font-bold uppercase">
-					<a
-						className="text-title inline-block py-[5px] no-underline"
-						href={movie.url}
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						{movie.name} ({movie.year})
-					</a>
-				</p>
-				<p className="text-regular text-justify">{movie.description}</p>
-			</div>
-		</div>
+		<li className="min-w-0">
+			{/* The synopsis stays off the screen, as the link's tooltip. */}
+			<a
+				className="text-title hover:text-regular flex items-center gap-3.5 no-underline"
+				href={movie.url}
+				target="_blank"
+				rel="noopener noreferrer"
+				title={movie.description}
+			>
+				{/* The title is in the link text, so the poster is decorative. */}
+				<img
+					className="h-[132px] w-[88px] flex-none rounded-xl object-cover"
+					src={movie.cover}
+					alt=""
+				/>
+				<span className="flex min-w-0 flex-col gap-1">
+					<span className="font-title text-[18px] leading-[1.2] font-semibold uppercase">
+						{movie.name}
+					</span>
+					<span className="font-body text-regular text-[15px]">
+						{movie.year}
+					</span>
+					<span className="font-body text-[15px] font-bold">
+						IMDb <span aria-hidden="true">↗</span>
+					</span>
+				</span>
+			</a>
+		</li>
 	);
 };
 
 export default function MyMovies() {
 	return (
-		<BaseCard
-			className="flex flex-col gap-6"
-			title={"My favorite movies are"}
-		>
-			<div className="movies-container flex h-full flex-col items-center justify-between gap-6">
+		<AboutCard title="Favorite movies">
+			<ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 p-0">
 				{movies.map((movie) => (
 					<MovieContent key={movie.name} movie={movie} />
 				))}
-			</div>
-		</BaseCard>
+			</ul>
+		</AboutCard>
 	);
 }

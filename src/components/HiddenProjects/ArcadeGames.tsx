@@ -11,7 +11,7 @@ import {
 const GameCard: React.FC<{ game: ArcadeGame }> = ({ game }) => (
 	<li>
 		<a
-			className="bg-card flex h-full items-center gap-4 rounded-[24px] p-[14px] no-underline hover:outline-2 hover:outline-title"
+			className="bg-card-alt hover:bg-sun flex h-full items-center gap-4 rounded-[24px] p-[14px] no-underline hover:outline-2 hover:outline-title"
 			href={game.url}
 			target="_blank"
 			rel="noopener noreferrer"
@@ -27,7 +27,7 @@ const GameCard: React.FC<{ game: ArcadeGame }> = ({ game }) => (
 				<strong className="font-title text-title block text-base font-semibold tracking-[0.04em] uppercase md:text-[19px]">
 					{game.name}
 				</strong>
-				<span className="font-body text-regular block text-xs md:text-base">
+				<span className="font-body text-regular block text-base leading-[1.55]">
 					{game.description.en}
 				</span>
 			</span>
@@ -36,7 +36,7 @@ const GameCard: React.FC<{ game: ArcadeGame }> = ({ game }) => (
 );
 
 const GameList: React.FC<{ games: ArcadeGame[] }> = ({ games }) => (
-	<ul className="m-0 grid list-none gap-3 p-0 text-left md:grid-cols-2">
+	<ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-2">
 		{games.map((game) => (
 			<GameCard key={game.id} game={game} />
 		))}
@@ -58,7 +58,7 @@ export default function ArcadeGames() {
 	return (
 		<>
 			<a
-				className="bg-title mt-4 flex flex-col gap-4 rounded-[24px] p-5 text-left text-[#f6eefb] no-underline hover:outline-2 hover:outline-offset-2 hover:outline-title md:mt-6 md:flex-row md:items-center md:justify-between md:p-6"
+				className="bg-title mt-4 flex flex-col gap-4 rounded-[24px] p-5 text-[#f6eefb] no-underline hover:outline-2 hover:outline-offset-2 hover:outline-title md:mt-6 md:flex-row md:items-center md:justify-between md:p-6"
 				href={ARCADE_URL}
 				target="_blank"
 				rel="noopener noreferrer"
@@ -67,11 +67,11 @@ export default function ArcadeGames() {
 					<strong className="font-title block text-xl font-semibold tracking-[0.04em] uppercase md:text-2xl">
 						The arcade <span aria-hidden="true">→</span>
 					</strong>
-					<span className="font-body block text-xs md:text-base">
+					<span className="font-body block text-base leading-[1.55]">
 						Small games, quick to play and share, in English and Portuguese.
 					</span>
 				</span>
-				<span className="flex shrink-0 gap-2" aria-hidden="true">
+				<span className="flex flex-wrap gap-2 md:shrink-0" aria-hidden="true">
 					{arcade.map((game) => (
 						<img
 							key={game.id}
@@ -91,7 +91,7 @@ export default function ArcadeGames() {
 
 			{older.length > 0 && (
 				<>
-					<h3 className="font-title text-title mt-6 mb-3 text-left text-base font-semibold tracking-[0.04em] uppercase md:text-xl">
+					<h3 className="font-title text-title mt-6 mb-3 text-base font-semibold tracking-[0.04em] uppercase md:text-xl">
 						Older games
 					</h3>
 					<GameList games={older} />
