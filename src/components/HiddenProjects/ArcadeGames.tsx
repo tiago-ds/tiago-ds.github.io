@@ -71,7 +71,7 @@ export default function ArcadeGames() {
 						Small games, quick to play and share, in English and Portuguese.
 					</span>
 				</span>
-				<span className="flex shrink-0 gap-2" aria-hidden="true">
+				<span className="flex flex-wrap gap-2 md:shrink-0" aria-hidden="true">
 					{arcade.map((game) => (
 						<img
 							key={game.id}
