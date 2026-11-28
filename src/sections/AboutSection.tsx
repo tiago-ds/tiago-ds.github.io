@@ -9,28 +9,20 @@ export default function AboutSection() {
 		<section
 			id="about"
 			aria-labelledby="about-title"
-			className="mx-auto w-full max-w-[var(--container-content)] px-6 pb-12 md:pb-24"
+			className="mx-auto w-full max-w-[var(--container-content)] px-6 pb-[clamp(56px,6vw,96px)] text-left"
 		>
-			<h2 id="about-title" className="sr-only">
-				More about me
+			<h2
+				id="about-title"
+				className="font-title text-title m-0 mb-7 text-[clamp(30px,3vw,42px)] font-bold uppercase"
+			>
+				A bit more about me
 			</h2>
 
-			<div className="css-grid-collage-container">
-				<div className="grid-item now-playing-container">
-					<NowPlaying />
-				</div>
-
-				<div className="grid-item my-instruments-container">
-					<MyInstruments />
-				</div>
-
-				<div className="grid-item movies-container">
-					<MyMovies />
-				</div>
-
-				<div className="grid-item pets-container">
-					<MyPets />
-				</div>
+			<div className="about-grid">
+				<NowPlaying />
+				<MyInstruments />
+				<MyMovies />
+				<MyPets />
 			</div>
 		</section>
 	);
