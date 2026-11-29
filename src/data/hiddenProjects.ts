@@ -15,6 +15,15 @@ export type HiddenProject = {
 export const hiddenProjects: Array<HiddenProject> = [
 	{
 		description:
+			"A simple web application that implements the A* algorithm in a graph visualization, making it a good tool for understanding pathfinding.",
+		github: "https://github.com/tiago-ds/mini-waze",
+		icon: "bi-signpost-split",
+		name: "Mini Waze",
+		url: "https://tiago-campelo.dev/mini-waze/",
+		year: "2025",
+	},
+	{
+		description:
 			"Coursework for Computer Graphics at UFPE — a set of small JavaScript programs working through rasterisation, transforms and colour.",
 		github: "https://github.com/tiago-ds/Projetos-PG",
 		icon: "bi-triangle",

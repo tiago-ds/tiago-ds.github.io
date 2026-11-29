@@ -17,7 +17,6 @@ const ProjectCard: React.FC<IProjectCard> = ({ project }) => {
 					src={project.icon}
 					alt=""
 					style={{ height: iconSize }}
-					className={project.iconRound ? "rounded-full" : undefined}
 				/>
 			</div>
 
