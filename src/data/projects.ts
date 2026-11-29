@@ -1,3 +1,4 @@
+import ArcadeIcon from "../assets/project-icons/arcade-icon.svg";
 import GithubIoIcon from "../assets/project-icons/github-io-icon.png";
 import MarquinhosIcon from "../assets/project-icons/marquinhos-icon.png";
 import MasterBallIcon from "../assets/project-icons/master-ball-icon.png";
@@ -9,7 +10,8 @@ export type Project = {
 	icon: string;
 	/* Rendered height of the icon in px. Defaults to 104. */
 	iconSize?: number;
-	github: string;
+	/* Omitted for a private repo, so no CODE button shows. */
+	github?: string;
 	/* The hosted site. Omitted when there is none, so no LIVE button shows. */
 	live?: string;
 	/* This very site, which gets a "You are here" chip instead of LIVE. */
@@ -20,6 +22,14 @@ export type Project = {
 
 // Newest to oldest.
 export const projects: Array<Project> = [
+	{
+		description:
+			"Small browser games, quick to play and share: name a chord in six guesses, hold a button for an exact time with no timer, or play party games on a shared screen.",
+		icon: ArcadeIcon,
+		live: "https://tiago-campelo.dev/arcade/",
+		name: "Arcade",
+		year: "2026",
+	},
 	{
 		description:
 			"An Angular app that quizzes users on Pokémon trivia, testing their knowledge of the Pokémon universe in a fun and interactive way.",

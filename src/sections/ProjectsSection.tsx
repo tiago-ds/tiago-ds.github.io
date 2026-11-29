@@ -49,17 +49,19 @@ const ProjectCard: React.FC<IProjectCard> = ({ project }) => {
 							</span>
 						</a>
 					)}
-					<a
-						className="project-button project-button-code"
-						href={project.github}
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						Code
-						<span className="sr-only">
-							{`: ${project.name} on GitHub (opens in a new tab)`}
-						</span>
-					</a>
+					{project.github && (
+						<a
+							className="project-button project-button-code"
+							href={project.github}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Code
+							<span className="sr-only">
+								{`: ${project.name} on GitHub (opens in a new tab)`}
+							</span>
+						</a>
+					)}
 				</div>
 			</div>
 		</article>
