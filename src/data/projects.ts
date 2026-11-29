@@ -26,6 +26,7 @@ export const projects: Array<Project> = [
 		description:
 			"Small browser games, quick to play and share: name a chord in six guesses, hold a button for an exact time with no timer, or play party games on a shared screen.",
 		icon: ArcadeIcon,
+		github: "https://github.com/tiago-ds/arcade",
 		live: "https://tiago-campelo.dev/arcade/",
 		name: "Arcade",
 		year: "2026",
