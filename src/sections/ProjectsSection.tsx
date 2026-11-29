@@ -9,6 +9,10 @@ interface IProjectCard {
 const ProjectCard: React.FC<IProjectCard> = ({ project }) => {
 	const iconSize = project.iconSize ?? 104;
 
+	const splitAt = project.name.lastIndexOf(" ") + 1;
+	const nameStart = project.name.slice(0, splitAt);
+	const lastWord = project.name.slice(splitAt);
+
 	return (
 		<article className="project-card bg-card">
 			<div className="project-card-media bg-card-alt">
@@ -17,14 +21,21 @@ const ProjectCard: React.FC<IProjectCard> = ({ project }) => {
 					src={project.icon}
 					alt=""
 					style={{ height: iconSize }}
+					// Every project icon is shown as a round badge.
+					className="aspect-square rounded-full object-cover"
 				/>
 			</div>
 
 			<div className="project-card-body">
-				<div className="project-card-header">
-					<h3 className="font-title text-title">{project.name}</h3>
-					<span className="project-year">{project.year}</span>
-				</div>
+				{/* The year chip follows the title like a word, glued to the last
+				    one, so it never sits alone on a line or far from the title. */}
+				<h3 className="project-card-title font-title text-title">
+					{nameStart}
+					<span className="whitespace-nowrap">
+						{lastWord}
+						<span className="project-year">{project.year}</span>
+					</span>
+				</h3>
 
 				<p className="project-card-description text-regular">
 					{project.description}

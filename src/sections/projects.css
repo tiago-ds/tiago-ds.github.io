@@ -16,7 +16,7 @@
    overflowing on screens narrower than 320px of content (360px phones). */
 .projects-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
 	gap: 24px;
 }
 
@@ -47,15 +47,8 @@
 	padding: 22px 24px 24px;
 }
 
-.project-card-header {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 10px;
-}
-
 /* Reem Kufi Fun paints red dots on lowercase letters, so always uppercase. */
-.project-card-header h3 {
+.project-card-title {
 	margin: 0;
 	font-size: 22px;
 	font-weight: 700;
@@ -67,6 +60,9 @@
    the digits (measured in Chromium: within 0.5px, and 4px renders the same). */
 .project-year {
 	display: inline-flex;
+	margin-left: 10px;
+	/* Centre the chip on the title's capitals. */
+	vertical-align: 2px;
 	align-items: center;
 	box-sizing: border-box;
 	height: 26px;

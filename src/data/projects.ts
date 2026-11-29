@@ -63,7 +63,7 @@ export const projects: Array<Project> = [
 		icon: TicTacToeIcon,
 		github: "https://github.com/tiago-ds/tic-tac-toe",
 		live: "https://tiago-campelo.dev/tic-tac-toe/",
-		name: "My custom tic-tac-toe",
+		name: "Custom tic-tac-toe",
 		year: "2024",
 	},
 	{
