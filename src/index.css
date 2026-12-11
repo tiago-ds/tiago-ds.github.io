@@ -1,5 +1,42 @@
 @import "tailwindcss";
 
+/* Self-hosted latin subsets from Google Fonts (both SIL OFL 1.1), covering
+   Latin-1 so Portuguese accents render. Reem Kufi Fun is one variable file
+   (wght 400-700) and keeps its COLR/CPAL colour tables: the family name must
+   stay "Reem Kufi Fun" for the --reem-ink palette below to apply. index.html
+   preloads the Reem Kufi Fun and Tajawal 400 files. */
+@font-face {
+	font-family: "Reem Kufi Fun";
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url("./assets/fonts/reem-kufi-fun-latin-wght.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Tajawal";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("./assets/fonts/tajawal-latin-400.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Tajawal";
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url("./assets/fonts/tajawal-latin-500.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Tajawal";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("./assets/fonts/tajawal-latin-700.woff2") format("woff2");
+}
+
 /* The palette and fonts as theme tokens, so they are available as real
    utilities (bg-background, text-title, font-title) instead of only as vars. */
 @theme {
