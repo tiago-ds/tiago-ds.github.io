@@ -4,6 +4,16 @@
 		<meta charset="UTF-8" />
 		<link rel="icon" type="image/png" href="./src/assets/favicon.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<!-- The hero photo is the LCP element but only appears once React renders.
+		     Keep imagesrcset/imagesizes in step with HeroSection.tsx so the same file is used. -->
+		<link
+			rel="preload"
+			as="image"
+			type="image/webp"
+			imagesrcset="./src/assets/me-400.webp 400w, ./src/assets/me-700.webp 700w"
+			imagesizes="(max-width: 468px) calc(100vw - 68px), 400px"
+			fetchpriority="high"
+		/>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
