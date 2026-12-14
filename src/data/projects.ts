@@ -1,5 +1,5 @@
 import ArcadeIcon from "../assets/project-icons/arcade-icon.svg";
-import GithubIoIcon from "../assets/project-icons/github-io-icon.png";
+import GithubIoIcon from "../assets/project-icons/github-io-icon.webp";
 import MarquinhosIcon from "../assets/project-icons/marquinhos-icon.png";
 import MasterBallIcon from "../assets/project-icons/master-ball-icon.png";
 import PokequizIcon from "../assets/project-icons/poke-quiz-icon.svg";
