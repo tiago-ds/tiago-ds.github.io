@@ -1,7 +1,8 @@
-import PierrePicture from "../assets/pets/pierre.jpg";
-import LuzPicture from "../assets/pets/luz.jpg";
-import MadalenaPicture from "../assets/pets/madalena.jpg";
+import PierrePicture from "../assets/pets/pierre.webp";
+import LuzPicture from "../assets/pets/luz.webp";
+import MadalenaPicture from "../assets/pets/madalena.webp";
 
+// Square 232px crops: twice the largest size the round frame shows (116px).
 export type Pet = {
 	name: string;
 	image: string;

@@ -11,7 +11,15 @@ export const MyInstruments = () => {
 						className="flex min-w-0 flex-col items-center justify-center gap-2.5 rounded-2xl bg-white px-2 py-4 text-center"
 					>
 						{/* The name is right below, so the icon is decorative. */}
-						<img src={instrument.image} alt="" className="h-14 w-auto" />
+						<img
+							src={instrument.image}
+							alt=""
+							width={instrument.width}
+							height={instrument.height}
+							loading="lazy"
+							decoding="async"
+							className="h-14 w-auto"
+						/>
 						<span className="font-body text-base leading-[1.3] font-medium">
 							{instrument.name}
 						</span>

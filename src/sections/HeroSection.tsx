@@ -1,10 +1,17 @@
 import { useNavigate } from "react-router-dom";
 
 import myPicture from "../assets/me.jpg";
+import myPicture400 from "../assets/me-400.webp";
+import myPicture700 from "../assets/me-700.webp";
 import avatar from "../assets/project-icons/github-io-icon.png";
 import useTapSequence from "../hooks/useTapSequence";
 import { SECRET_PATH, SECRET_TAPS } from "../secret";
 import { scrollToSection } from "../utils/scrollToSection";
+
+// The photo is the LCP element. index.html preloads it with the same srcset and
+// sizes, so the browser picks the same file for both and fetches it once.
+const PHOTO_SRCSET = `${myPicture400} 400w, ${myPicture700} 700w`;
+const PHOTO_SIZES = "(max-width: 468px) calc(100vw - 68px), 400px";
 
 // Reem Kufi Fun draws red dots on lowercase letters, so every piece of text in
 // it is uppercase. The buttons use onClick instead of href="#...", which the
@@ -68,6 +75,12 @@ export default function HeroSection() {
 						onClick={handleTap}
 						alt="Photo of Tiago. He has a purple fringe and is wearing a black jacket, in front of golden lights."
 						src={myPicture}
+						srcSet={PHOTO_SRCSET}
+						sizes={PHOTO_SIZES}
+						width={700}
+						height={700}
+						fetchPriority="high"
+						decoding="async"
 					/>
 					{/* The border is the page background at this height, so the
 					    avatar looks cut out of the photo. */}

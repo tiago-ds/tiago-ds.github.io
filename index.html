@@ -4,11 +4,30 @@
 		<meta charset="UTF-8" />
 		<link rel="icon" type="image/png" href="./src/assets/favicon.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<!-- The hero photo is the LCP element but only appears once React renders.
+		     Keep imagesrcset/imagesizes in step with HeroSection.tsx so the same file is used. -->
 		<link
-			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Reem+Kufi+Fun:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap"
+			rel="preload"
+			as="image"
+			type="image/webp"
+			imagesrcset="./src/assets/me-400.webp 400w, ./src/assets/me-700.webp 700w"
+			imagesizes="(max-width: 468px) calc(100vw - 68px), 400px"
+			fetchpriority="high"
+		/>
+		<!-- The fonts the first screen needs: titles and body text. -->
+		<link
+			rel="preload"
+			as="font"
+			type="font/woff2"
+			href="./src/assets/fonts/reem-kufi-fun-latin-wght.woff2"
+			crossorigin
+		/>
+		<link
+			rel="preload"
+			as="font"
+			type="font/woff2"
+			href="./src/assets/fonts/tajawal-latin-400.woff2"
+			crossorigin
 		/>
 		<title>Tiago Campêlo — Fullstack Developer</title>
 		<meta

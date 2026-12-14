@@ -175,6 +175,8 @@ export default function NowPlaying() {
 						alt={`${state.track.albumName} cover art, by ${state.track.artistName}`}
 						className={`${COVER_CLASSES} object-cover`}
 						src={state.track.albumCoverURL}
+						loading="lazy"
+						decoding="async"
 					/>
 				) : (
 					<CoverPlaceholder />

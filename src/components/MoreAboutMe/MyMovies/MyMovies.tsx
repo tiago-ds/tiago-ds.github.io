@@ -21,6 +21,10 @@ const MovieContent: React.FC<IMovieContentProps> = ({ movie }) => {
 					className="h-[132px] w-[88px] flex-none rounded-xl object-cover"
 					src={movie.cover}
 					alt=""
+					width={176}
+					height={264}
+					loading="lazy"
+					decoding="async"
 				/>
 				<span className="flex min-w-0 flex-col gap-1">
 					<span className="font-title text-[18px] leading-[1.2] font-semibold uppercase">

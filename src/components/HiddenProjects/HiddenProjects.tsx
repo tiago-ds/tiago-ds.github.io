@@ -1,4 +1,5 @@
 import BaseCard from "../shared/BaseCard";
+import Icon from "../shared/Icon";
 import { hiddenProjects, type HiddenProject } from "../../data/hiddenProjects";
 import ArcadeGames from "./ArcadeGames";
 
@@ -9,9 +10,9 @@ interface IHiddenProjectCard {
 const HiddenProjectCard: React.FC<IHiddenProjectCard> = ({ project }) => {
 	return (
 		<li className="text-title flex flex-row gap-4">
-			<i
-				className={`bi ${project.icon} shrink-0 text-[2rem] leading-none md:text-[2.5rem]`}
-				aria-hidden="true"
+			<Icon
+				name={project.icon}
+				className="shrink-0 text-[2rem] md:text-[2.5rem]"
 			/>
 
 			<div className="flex min-w-0 flex-col">
@@ -39,7 +40,7 @@ const HiddenProjectCard: React.FC<IHiddenProjectCard> = ({ project }) => {
 							rel="noopener noreferrer"
 							aria-label={`${project.name} on GitHub`}
 						>
-							<i className="bi bi-github" />
+							<Icon name="github" />
 						</a>
 					)}
 				</h3>
