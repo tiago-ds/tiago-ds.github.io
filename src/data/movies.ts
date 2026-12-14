@@ -1,6 +1,7 @@
-import AboutTime from "../assets/movie-covers/about-time.jpg";
-import LaLaLand from "../assets/movie-covers/la-la-land.jpg";
+import AboutTime from "../assets/movie-covers/about-time.webp";
+import LaLaLand from "../assets/movie-covers/la-la-land.webp";
 
+// Posters are 176x264: twice their 88x132 display size.
 export type Movie = {
 	alt: string;
 	cover: string;

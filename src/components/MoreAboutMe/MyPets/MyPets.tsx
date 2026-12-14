@@ -11,6 +11,10 @@ const PetDisplay: React.FC<IPetDisplayProps> = ({ pet }) => {
 			<img
 				src={pet.image}
 				alt={`Photo of ${pet.name}`}
+				width={232}
+				height={232}
+				loading="lazy"
+				decoding="async"
 				className="border-title aspect-square w-full max-w-[116px] rounded-full border-[3px] object-cover"
 			/>
 			<span className="font-title text-[17px] leading-[1.2] font-semibold uppercase">
