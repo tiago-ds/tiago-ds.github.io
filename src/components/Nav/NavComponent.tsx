@@ -63,7 +63,7 @@ export default function NavComponent() {
 					onClick={() => goTo("home")}
 					className="text-title flex cursor-pointer items-center gap-[10px] rounded-full pr-2"
 				>
-					<img src={avatar} alt="" className="bg-card size-11 rounded-full" />
+					<img src={avatar} alt="" className="size-11 rounded-full" />
 					<span className="font-title text-2xl leading-none font-bold uppercase">
 						Tiago
 					</span>
