@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import myPicture from "../assets/me.jpg";
 import myPicture400 from "../assets/me-400.webp";
 import myPicture700 from "../assets/me-700.webp";
-import avatar from "../assets/project-icons/github-io-icon.png";
+import avatar from "../assets/project-icons/github-io-icon.webp";
 import useTapSequence from "../hooks/useTapSequence";
 import { SECRET_PATH, SECRET_TAPS } from "../secret";
 import { scrollToSection } from "../utils/scrollToSection";

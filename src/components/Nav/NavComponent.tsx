@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-import avatar from "../../assets/project-icons/github-io-icon.png";
+import avatar from "../../assets/project-icons/github-io-icon.webp";
 import useActiveSection from "../../hooks/useActiveSection";
 import { SECTIONS, SECTION_IDS, type SectionId } from "../../sections/sections";
 import { scrollToSection } from "../../utils/scrollToSection";
