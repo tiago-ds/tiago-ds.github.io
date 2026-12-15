@@ -1,9 +1,9 @@
 import ArcadeIcon from "../assets/project-icons/arcade-icon.svg";
+import FrontRowIcon from "../assets/project-icons/front-row-icon.svg";
 import GithubIoIcon from "../assets/project-icons/github-io-icon.webp";
 import MarquinhosIcon from "../assets/project-icons/marquinhos-icon.png";
 import MasterBallIcon from "../assets/project-icons/master-ball-icon.png";
 import PokequizIcon from "../assets/project-icons/poke-quiz-icon.svg";
-import TicTacToeIcon from "../assets/project-icons/tic-tac-toe-icon.png";
 
 export type Project = {
 	description: string;
@@ -22,6 +22,15 @@ export type Project = {
 
 // Newest to oldest.
 export const projects: Array<Project> = [
+	{
+		description:
+			"Live music, read like a setlist: what an artist will probably play tonight, how their shows change over the years, and which songs you have already heard live, from setlist.fm data.",
+		icon: FrontRowIcon,
+		github: "https://github.com/tiago-ds/front-row",
+		live: "https://frontrow.tiago-campelo.dev",
+		name: "Front Row",
+		year: "2026",
+	},
 	{
 		description:
 			"Small browser games, quick to play and share: name a chord in six guesses, hold a button for an exact time with no timer, or play party games on a shared screen.",
@@ -56,15 +65,6 @@ export const projects: Array<Project> = [
 		github: "https://github.com/tiago-ds/pokemon-favoriter",
 		live: "https://pokemon-favoriter.vercel.app",
 		name: "Pokémon Favoriter",
-		year: "2024",
-	},
-	{
-		description:
-			"The classic game, but each player can only have 3 pieces on the board. Place a fourth and your oldest one disappears.",
-		icon: TicTacToeIcon,
-		github: "https://github.com/tiago-ds/tic-tac-toe",
-		live: "https://tiago-campelo.dev/tic-tac-toe/",
-		name: "Custom tic-tac-toe",
 		year: "2024",
 	},
 	{
