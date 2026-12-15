@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="152" viewBox="0 0 152 152">
+<!-- Front Row's riso overprint: fluo pink and riso blue on gig-poster paper, purple where they meet. -->
+<circle cx="76" cy="76" r="76" fill="#f4f1ea" />
+<circle cx="62" cy="66" r="38" fill="#ff3f9a" style="mix-blend-mode: multiply" />
+<circle cx="92" cy="88" r="34" fill="#2546d0" style="mix-blend-mode: multiply" />
+<circle cx="76" cy="76" r="74.5" fill="none" stroke="#121212" stroke-width="3" />
+</svg>
